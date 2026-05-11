@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Нотатки</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- QUOTE BAR -->
+  <div class="quote-bar">
+    <span class="quote-icon">✦</span>
+    <p id="quoteText">Завантаження цитати...</p>
+    <button class="quote-refresh" id="refreshQuote" title="Нова цитата">↻</button>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <h1>Нотатки</h1>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Пошук нотаток..." />
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ADD NOTE FORM -->
+    <div class="add-card">
+      <input type="text" id="noteTitle" placeholder="Заголовок нотатки" maxlength="60" />
+      <textarea id="noteText" placeholder="Текст нотатки..." rows="4"></textarea>
+      <div class="add-footer">
+        <span id="charCount">0 / 500</span>
+        <button class="btn-add" id="addBtn">+ Додати нотатку</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <span id="notesCount">0 нотаток</span>
+    </div>
+
+    <!-- NOTES GRID -->
+    <div class="notes-grid" id="notesGrid">
+      <!-- notes rendered by JS -->
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty" id="emptyState">
+      <div class="empty-icon">◈</div>
+      <p>Поки що нотаток немає.<br>Додай свою першу!</p>
+    </div>
+
+  </main>
+
+  <!-- EDIT MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Редагувати нотатку</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <input type="text" id="editTitle" placeholder="Заголовок" maxlength="60" />
+      <textarea id="editText" placeholder="Текст нотатки..." rows="6"></textarea>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelEdit">Скасувати</button>
+        <button class="btn-save" id="saveEdit">Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
